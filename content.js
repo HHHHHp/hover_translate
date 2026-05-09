@@ -59,10 +59,7 @@ class HoverTranslate {
 
   async translateText(text) {
     try {
-      if (/^[a-zA-Z\s]+$/.test(text)) {
-        text = text.toLowerCase();
-      }
-      const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(text)}`);
+      const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q=${encodeURIComponent(text)}`);
       const data = await response.json();
       
       if (data && data[0] && data[0][0] && data[0][0][0]) {
