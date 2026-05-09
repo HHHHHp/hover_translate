@@ -29,7 +29,7 @@ class HoverTranslate {
     const selection = window.getSelection();
     const text = selection?.toString().trim();
 
-    if (text && text.length > 0 && text.length < 500) {
+    if (text && text.length > 0 && text.length < 500 && /[a-zA-Z\u4e00-\u9fa5]/.test(text)) {
       this.selectedText = text;
       this.lastX = e.clientX;
       this.lastY = e.clientY;
