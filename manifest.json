@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Hover Translate",
+  "version": "1.0",
+  "description": "选中单词或句子时自动翻译成中文并hover展示",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}
