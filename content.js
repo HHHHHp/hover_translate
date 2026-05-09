@@ -73,10 +73,7 @@ class HoverTranslate {
       clearTimeout(this.autoHideTimer);
     }
     
-    this.translationPopup.innerHTML = `
-      <div class="hover-translate-header">翻译</div>
-      <div class="hover-translate-content">${translation}</div>
-    `;
+    this.translationPopup.innerHTML = `<div class="hover-translate-content">${translation}</div>`;
     this.translationPopup.classList.remove('hover-translate-hidden');
     this.updatePopupPosition(this.lastX, this.lastY);
     
