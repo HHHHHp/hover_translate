@@ -4,6 +4,7 @@ class HoverTranslate {
     this.selectedText = '';
     this.lastX = 0;
     this.lastY = 0;
+    this.autoHideTimer = null;
     this.init();
   }
 
@@ -42,10 +43,6 @@ class HoverTranslate {
   handleMouseMove(e) {
     this.lastX = e.clientX;
     this.lastY = e.clientY;
-
-    if (!this.translationPopup.classList.contains('hover-translate-hidden')) {
-      this.updatePopupPosition(e.clientX, e.clientY);
-    }
   }
 
   handleClick() {
@@ -72,12 +69,20 @@ class HoverTranslate {
   }
 
   showPopup(translation) {
+    if (this.autoHideTimer) {
+      clearTimeout(this.autoHideTimer);
+    }
+    
     this.translationPopup.innerHTML = `
       <div class="hover-translate-header">翻译</div>
       <div class="hover-translate-content">${translation}</div>
     `;
     this.translationPopup.classList.remove('hover-translate-hidden');
     this.updatePopupPosition(this.lastX, this.lastY);
+    
+    this.autoHideTimer = setTimeout(() => {
+      this.hidePopup();
+    }, 5000);
   }
 
   hidePopup() {
@@ -91,14 +96,14 @@ class HoverTranslate {
     const windowHeight = window.innerHeight;
 
     let posX = x + 15;
-    let posY = y + 15;
+    let posY = y - popupHeight - 15;
 
     if (posX + popupWidth > windowWidth) {
       posX = x - popupWidth - 15;
     }
 
-    if (posY + popupHeight > windowHeight) {
-      posY = y - popupHeight - 15;
+    if (posY < 0) {
+      posY = y + 15;
     }
 
     this.translationPopup.style.left = `${posX}px`;
